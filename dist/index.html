@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Festival Planner — программа фестиваля</title>  <script type="module" crossorigin src="/festival-planner-client/assets/index-BviAXfM4.js"></script>
+  <link rel="stylesheet" crossorigin href="/festival-planner-client/assets/index-DJFEpokZ.css">
+</head><body>
+<div id="app">
+<header><a class="brand" href="#"><b>F</b> festival<span>planner</span></a><div id="status">● Сервер не подключён</div></header>
+<main>
+<section class="hero"><div><small>ВАШЕ СОБЫТИЕ · ВАША ПРОГРАММА</small><h1>Программа <em>фестиваля</em></h1><p>Все выступления и активности в одном удобном расписании.</p></div><div class="star">✦</div></section>
+<section class="panel"><div class="heading"><div><small>ПОДКЛЮЧЕНИЕ</small><h2>Адрес сервера</h2></div><span>Адрес сохраняется в этом браузере</span></div>
+<form id="server-form"><input id="server-url" type="url" placeholder="http://localhost:3000" required><button>Подключиться →</button></form>
+<p class="hint">Например: http://localhost:3000</p><p id="connection-message" role="status"></p></section>
+<section class="schedule"><div class="heading"><div><small>РАСПИСАНИЕ</small><h2>Мероприятия фестиваля</h2></div><div class="actions"><button type="button" class="secondary" id="refresh">↻ Обновить</button><button type="button" id="add">＋ Добавить</button></div></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Найти мероприятие..."><span id="count">0 мероприятий</span></div>
+<div id="notice" class="notice">Подключитесь к серверу, чтобы загрузить программу фестиваля.</div><div id="events"></div></section>
+</main><footer>Festival Planner · Лабораторная работа №7</footer>
+<dialog id="event-dialog"><form id="event-form"><div class="heading"><h2 id="dialog-title">Новое мероприятие</h2><button type="button" class="x" id="close">×</button></div>
+<input type="hidden" id="event-id">
+<label>Название *<input name="title" id="title" required maxlength="150"></label>
+<label>Описание<textarea name="description" id="description" rows="2"></textarea></label>
+<label>Место проведения *<input name="location" id="location" required></label>
+<div class="grid"><label>Дата *<input name="date" id="date" type="date" required></label>
+<label>Категория *<select name="category" id="category" required><option value="">Выберите</option><option>Музыка</option><option>Театр</option><option>Танцы</option><option>Мастер-класс</option><option>Другое</option></select></label>
+<label>Начало *<input name="startTime" id="startTime" type="time" required></label><label>Окончание *<input name="endTime" id="endTime" type="time" required></label></div>
+<p id="form-message" role="alert"></p><div class="actions"><button type="button" class="secondary" id="cancel">Отмена</button><button type="submit">Сохранить</button></div></form></dialog>
+</div></body></html>

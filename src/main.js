@@ -33,7 +33,7 @@ function render() {
   $('#events').innerHTML = shown.map((e) => `<article class="event">
     <div class="time"><b>${safe(String(e.startTime || '').slice(0,5))}</b><span>${safe(String(e.endTime || '').slice(0,5))}</span></div>
     <div><small class="tag">${safe(e.category)}</small><h3>${safe(e.title)}</h3><p>${safe(e.description || 'Описание не указано')}</p>
-    <div class="meta">▦ ${safe(e.date)}　⌖ ${safe(e.location)}</div></div>
+    <div class="meta">▦ ${safe(e.date)} ⌖ ${safe(e.location)}</div></div>
     <div class="event-actions"><button class="link edit" data-id="${e.id}" type="button">Изменить</button><button class="link delete" data-id="${e.id}" type="button">Удалить</button></div>
   </article>`).join('');
 }
