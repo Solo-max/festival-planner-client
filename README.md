@@ -25,20 +25,20 @@ npm run build
 ## Сервер из ЛР №6
 Docker-образ: `ghcr.io/solo-max/festival-planner:latest`
 
-контейнер бд
+
 ```bash
-docker run --name festival-db -e POSTGRES_DB=festival_db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:16-alpine
+docker pull ghcr.io/solo-max/festival-planner:latest
 ```
-создание сети
+
 ```bash
-docker network create festival-network
+docker run --name festival-db -p 5432:5432 -d ghcr.io/solo-max/festival-planner-db:latest
 ```
-подключение к сети
+
 ```bash
 docker network connect festival-network festival-db
 ```
 ```bash
-docker run --rm --network festival-network -p 3000:3000 -e DB_HOST=festival-db -e DB_PORT=5432 -e DB_NAME=festival_db -e DB_USER=postgres -e DB_PASSWORD=postgres ghcr.io/solo-max/festival-planner:latest
+docker run --rm --network festival-network -p 3000:3000 ghcr.io/solo-max/festival-planner:latest
 ```
 
 Локально вместе с БД из репозитория сервера: `docker compose up --build`.
