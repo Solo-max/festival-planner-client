@@ -25,14 +25,22 @@ npm run build
 ## Сервер из ЛР №6
 Docker-образ: `ghcr.io/solo-max/festival-planner:latest`
 
-Краткая инструкция запуска (PostgreSQL должен быть доступен серверу):
+контейнер бд
 ```bash
-docker pull ghcr.io/solo-max/festival-planner:latest
-docker run --rm -p 3000:3000 \
-  -e DB_HOST=host.docker.internal -e DB_PORT=5432 \
-  -e DB_NAME=festival_db -e DB_USER=postgres -e DB_PASSWORD=postgres \
-  ghcr.io/solo-max/festival-planner:latest
+docker run --name festival-db -e POSTGRES_DB=festival_db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:16-alpine
 ```
+создание сети
+```bash
+docker network create festival-network
+```
+подключение к сети
+```bash
+docker network connect festival-network festival-db
+```
+```bash
+docker run --rm --network festival-network -p 3000:3000 -e DB_HOST=festival-db -e DB_PORT=5432 -e DB_NAME=festival_db -e DB_USER=postgres -e DB_PASSWORD=postgres ghcr.io/solo-max/festival-planner:latest
+```
+
 Локально вместе с БД из репозитория сервера: `docker compose up --build`.
 
 ## CORS — обязательная настройка сервера
